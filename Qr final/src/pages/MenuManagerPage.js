@@ -242,6 +242,14 @@ export default function MenuManagerPage() {
                 onConfirm={() => handleDelete(showConfirm)}
                 onCancel={() => setShowConfirm(null)}
             />
+
+            {/* Error Dialog for Premium Features */}
+            <ErrorDialog
+                isOpen={errorDialog.isOpen}
+                title={errorDialog.title}
+                message={errorDialog.message}
+                onClose={() => setErrorDialog({ ...errorDialog, isOpen: false })}
+            />
         </MainLayout>
     );
 }
