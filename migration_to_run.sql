@@ -127,6 +127,9 @@ CREATE TABLE IF NOT EXISTS public.dynamic_charges (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- Ensure restaurant_id exists in case it was created by base schema without it
+ALTER TABLE public.dynamic_charges ADD COLUMN IF NOT EXISTS restaurant_id UUID REFERENCES public.restaurants(id) ON DELETE CASCADE;
+
 ALTER TABLE public.dynamic_charges ENABLE ROW LEVEL SECURITY;
 
 DO $$ BEGIN
